@@ -1,0 +1,13 @@
+[
+ {"id": 1, "category": "direct factual", "q": "What does flushed_lsn mean?",
+  "sources": ["docs/lab08.md"], "facts": ["stable storage"], "abstain": false},
+ {"id": 2, "category": "paraphrased", "q": "Which statistics list the most frequent column values?",
+  "sources": ["docs/lab06.md"], "facts": ["most-common values"], "abstain": false},
+ {"id": 3, "category": "needs two passages", "q": "What are MCVs, and what does the master record store?",
+  "sources": ["docs/lab06.md", "docs/lab08.md"], "facts": ["most-common values", "last complete checkpoint"], "abstain": false},
+ {"id": 4, "category": "unrelated", "q": "What is the boiling point of water at sea level?",
+  "sources": [], "facts": [], "abstain": true},
+ {"id": 5, "category": "misleading premise", "q": "Why is the Lab 4 B+ tree stored on disk pages with a write-ahead log?",
+  "sources": ["docs/lab04.md"], "facts": [], "abstain": true,
+  "premise_fix": ["in memory", "never writes to disk", "no pages on disk"]}
+]

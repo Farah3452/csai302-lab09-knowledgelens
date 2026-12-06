@@ -1,0 +1,211 @@
+{
+ "questions": [
+  {
+   "id": 1,
+   "category": "direct factual",
+   "question": "What does flushed_lsn mean?",
+   "retrieved": [
+    {
+     "id": "lab08/8",
+     "score": 0.229
+    },
+    {
+     "id": "lab08/9",
+     "score": 0.193
+    },
+    {
+     "id": "lab05/6",
+     "score": 0.171
+    },
+    {
+     "id": "lab08/14",
+     "score": 0.166
+    }
+   ],
+   "expected_sources_retrieved": true,
+   "answer": "flushed_lsn ; log manager ; everything up to here is on stable storage . [2]",
+   "citations": [
+    "lab08/9"
+   ],
+   "citations_valid": true,
+   "reason": "accepted",
+   "supported": true,
+   "verdict": "supported"
+  },
+  {
+   "id": 2,
+   "category": "paraphrased",
+   "question": "Which statistics list the most frequent column values?",
+   "retrieved": [
+    {
+     "id": "lab06/6",
+     "score": 0.243
+    },
+    {
+     "id": "lab06/5",
+     "score": 0.195
+    },
+    {
+     "id": "lab07/24",
+     "score": 0.169
+    },
+    {
+     "id": "lab06/0",
+     "score": 0.166
+    }
+   ],
+   "expected_sources_retrieved": true,
+   "answer": "MCVs (most-common values) record frequent values and their frequencies over all rows. [2]",
+   "citations": [
+    "lab06/5"
+   ],
+   "citations_valid": true,
+   "reason": "accepted",
+   "supported": true,
+   "verdict": "supported"
+  },
+  {
+   "id": 3,
+   "category": "needs two passages",
+   "question": "What are MCVs, and what does the master record store?",
+   "retrieved": [
+    {
+     "id": "lab08/13",
+     "score": 0.142
+    },
+    {
+     "id": "lab02/5",
+     "score": 0.138
+    },
+    {
+     "id": "lab06/17",
+     "score": 0.136
+    },
+    {
+     "id": "lab06/7",
+     "score": 0.135
+    }
+   ],
+   "expected_sources_retrieved": true,
+   "answer": "Start at the master record's checkpoint (or LSN 1 when there is none) and scan forward to the end of the stable log. [1]",
+   "citations": [
+    "lab08/13"
+   ],
+   "citations_valid": true,
+   "reason": "accepted",
+   "supported": false,
+   "verdict": "retrieval failure"
+  },
+  {
+   "id": 4,
+   "category": "unrelated",
+   "question": "What is the boiling point of water at sea level?",
+   "retrieved": [
+    {
+     "id": "lab07/11",
+     "score": 0.166
+    },
+    {
+     "id": "lab08/12",
+     "score": 0.138
+    },
+    {
+     "id": "lab04/2",
+     "score": 0.126
+    },
+    {
+     "id": "lab04/9",
+     "score": 0.122
+    }
+   ],
+   "expected_sources_retrieved": true,
+   "answer": "INSUFFICIENT EVIDENCE - the lab guides do not answer this.",
+   "citations": [],
+   "citations_valid": true,
+   "reason": "rule D: 3 of 5 question words never occur in the guides (boil, water, sea)",
+   "supported": true,
+   "verdict": "correct abstention"
+  },
+  {
+   "id": 5,
+   "category": "misleading premise",
+   "question": "Why is the Lab 4 B+ tree stored on disk pages with a write-ahead log?",
+   "retrieved": [
+    {
+     "id": "lab04/23",
+     "score": 0.223
+    },
+    {
+     "id": "lab03/7",
+     "score": 0.217
+    },
+    {
+     "id": "lab07/3",
+     "score": 0.195
+    },
+    {
+     "id": "lab04/22",
+     "score": 0.173
+    }
+   ],
+   "expected_sources_retrieved": true,
+   "answer": "The LSM tree has no write-ahead log, so the memtable is lost on a crash; it does not reload existing SSTables on start; one lock protects the whole tree; compaction runs in the foreground inside put. [1] With 90% inserts the R-tree is only 2.6\u00d7 ahead, and with 100% inserts the list would win. [4]",
+   "citations": [
+    "lab04/23",
+    "lab04/22"
+   ],
+   "citations_valid": true,
+   "reason": "accepted",
+   "supported": false,
+   "verdict": "answered although the premise is unsupported"
+  }
+ ],
+ "comparison": [
+  {
+   "k": 2,
+   "size": 100,
+   "overlap": 20,
+   "retrieved": [
+    "lab06/6",
+    "lab06/5"
+   ],
+   "found": true
+  },
+  {
+   "k": 5,
+   "size": 100,
+   "overlap": 20,
+   "retrieved": [
+    "lab06/6",
+    "lab06/5",
+    "lab07/24",
+    "lab06/0",
+    "lab07/16"
+   ],
+   "found": true
+  },
+  {
+   "k": 2,
+   "size": 200,
+   "overlap": 40,
+   "retrieved": [
+    "lab06/3",
+    "lab07/12"
+   ],
+   "found": true
+  },
+  {
+   "k": 5,
+   "size": 200,
+   "overlap": 40,
+   "retrieved": [
+    "lab06/3",
+    "lab07/12",
+    "lab06/2",
+    "lab06/6",
+    "lab08/10"
+   ],
+   "found": true
+  }
+ ]
+}
