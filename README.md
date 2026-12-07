@@ -1,4 +1,4 @@
-# KnowledgeLens - Lab 9 (version 4: random-projection BM25 vectors)
+# KnowledgeLens - Lab 9 
 
 Semantic search and an extractive question-answering assistant over `docs/labNN.md`.
 NumPy only; no FAISS, hnswlib, vector database or RAG framework.
